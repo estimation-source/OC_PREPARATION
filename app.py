@@ -17,107 +17,157 @@ import streamlit as st
 # 1. Streamlit Page Config
 # ============================================================
 st.set_page_config(
-    page_title="Win Square | OC PREPARATION ENGINE",
+    page_title="Win Square | OC PREPARATION K",
     layout="wide",
     page_icon="🪟",
     initial_sidebar_state="expanded",
 )
 
 # ============================================================
-# 2. UI Layout, Theme & Custom CSS
+# 2. FIX CSS: Header चालू ठेवून Sidebar Toggle Button Visible ठेवणे
+# ============================================================
+st.markdown(
+    """
+    <style>
+    header[data-testid="stHeader"] {
+        z-index: 99999 !important;
+        background: transparent !important;
+    }
+
+    button[data-testid="stSidebarCollapsedControl"],
+    button[data-testid="stSidebarNavCollapseButton"] {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background-color: #FF4B4B !important;
+        color: white !important;
+        border-radius: 8px !important;
+        position: fixed !important;
+        top: 12px !important;
+        left: 12px !important;
+        z-index: 999999 !important;
+        box-shadow: 0px 3px 8px rgba(0,0,0,0.3) !important;
+    }
+
+    button[data-testid="stSidebarCollapsedControl"] svg,
+    button[data-testid="stSidebarNavCollapseButton"] svg {
+        fill: white !important;
+        color: white !important;
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    [data-testid="stStatusWidget"],
+    #MainMenu,
+    footer {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# State Management
+if "oc_uploader_key" not in st.session_state:
+    st.session_state["oc_uploader_key"] = 0
+
+# ============================================================
+# 3. UI Layout & Fonts CSS
 # ============================================================
 st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    
+
     html, body, [class*="css"] {
         font-family: 'Inter', sans-serif;
-        background-color: #ffffff;
+        background-color: #f4f6f9;
         color: #334155;
     }
 
     .main .block-container {
-        padding-top: 2rem;
+        padding-top: 1.5rem;
         padding-bottom: 2rem;
-        max-width: 95%;
+        max-width: 98%;
     }
 
     [data-testid="stSidebar"] {
-        background-color: #f8fafc;
+        background-color: #f1f5f9;
         border-right: 1px solid #e2e8f0;
-    }
-
-    [data-testid="stSidebar"] [data-testid="stImage"] {
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        width: 100% !important;
-        margin: 8px 0 4px 0 !important;
-    }
-
-    [data-testid="stSidebar"] [data-testid="stImage"] img {
-        max-width: 125px !important;
-        width: 125px !important;
-        height: auto !important;
-        margin: 0 auto !important;
-        border-radius: 8px !important;
-        padding: 2px !important;
-        background-color: #ffffff !important;
     }
 
     .quick-guide-title {
         font-size: 15px;
         font-weight: 700;
         color: #0f172a;
-        margin-top: 14px;
+        margin-top: 15px;
         margin-bottom: 12px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
     }
 
     .quick-guide-step {
         font-size: 13px;
         color: #475569;
         margin-bottom: 10px;
-        line-height: 1.5;
+        line-height: 1.4;
     }
 
-    .hero-card-container {
+    .hero-container {
         background: #ffffff;
         border-radius: 16px;
-        padding: 26px 34px;
+        padding: 24px 30px;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        margin-bottom: 26px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 
-    .hero-card-title {
-        font-size: 24px;
-        font-weight: 700;
+    .hero-title-text {
+        font-size: 22px;
+        font-weight: 800;
         color: #0f172a;
         margin: 0;
-        line-height: 1.25;
-        letter-spacing: -0.2px;
     }
 
-    .hero-card-sub {
-        font-size: 13.5px;
+    .hero-sub-text {
+        font-size: 13px;
         color: #64748b;
-        margin-top: 6px;
-        font-weight: 400;
-        line-height: 1.45;
+        margin-top: 4px;
     }
 
-    .step-header-text {
+    .step-title {
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
-        margin-bottom: 14px;
+        color: #1e293b;
+        margin-bottom: 12px;
         display: flex;
         align-items: center;
         gap: 8px;
+    }
+
+    .kpi-card-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px 20px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .kpi-title-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .kpi-val-lbl {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 6px;
     }
 
     div.stButton > button[kind="primary"] {
@@ -126,9 +176,22 @@ st.markdown(
         border: 1px solid #2563eb !important;
         color: #ffffff !important;
         border-radius: 6px !important;
-        height: 40px !important;
-        padding: 0 20px !important;
-        font-weight: 600 !important;
+        height: 38px !important;
+        padding: 0 16px !important;
+        box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
+        white-space: nowrap !important;
+    }
+
+    div.stButton > button[kind="secondary"] {
+        background-color: #dc2626 !important;
+        background: #dc2626 !important;
+        border: 1px solid #dc2626 !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        height: 38px !important;
+        padding: 0 16px !important;
+        box-shadow: 0 1px 2px rgba(220, 38, 38, 0.2) !important;
+        white-space: nowrap !important;
     }
 
     div.stDownloadButton > button {
@@ -137,9 +200,16 @@ st.markdown(
         border: 1px solid #059669 !important;
         color: #ffffff !important;
         border-radius: 6px !important;
-        height: 40px !important;
-        padding: 0 20px !important;
-        font-weight: 600 !important;
+        height: 38px !important;
+        padding: 0 16px !important;
+        box-shadow: 0 1px 2px rgba(5, 150, 105, 0.2) !important;
+    }
+
+    div.stButton > button p, div.stButton > button span,
+    div.stDownloadButton > button p, div.stDownloadButton > button span {
+        color: #ffffff !important;
+        font-weight: 500 !important;
+        font-size: 13px !important;
     }
     </style>
     """,
@@ -167,50 +237,53 @@ def get_image_path(filename: str) -> str:
 
 
 # =========================================================
-# SIDEBAR (BRANDING LOGO & QUICK GUIDE)
+# SIDEBAR
 # =========================================================
 with st.sidebar:
     logo_file = get_image_path("logo.png")
-
     if os.path.exists(logo_file):
-        st.image(Image.open(logo_file), width=125)
+        col_s1, col_s2, col_s3 = st.columns([1, 2, 1])
+        with col_s2:
+            st.image(Image.open(logo_file), width=110)
     else:
         alt_logo = get_image_path("win_square.png")
         if os.path.exists(alt_logo):
-            st.image(Image.open(alt_logo), width=125)
+            col_s1, col_s2, col_s3 = st.columns([1, 2, 1])
+            with col_s2:
+                st.image(Image.open(alt_logo), width=110)
         else:
             st.markdown(
-                "<h2 style='text-align: center; color:#0f172a;'><b>win square</b></h2>",
+                "<h2 style='text-align: center; color:#1e293b;'><b>win square</b></h2>",
                 unsafe_allow_html=True,
             )
 
-    st.markdown(
-        "<hr style='border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;'>",
-        unsafe_allow_html=True,
-    )
-
+    st.markdown("---")
     st.markdown(
         "<div class='quick-guide-title'>💡 Quick Guide</div>",
         unsafe_allow_html=True,
     )
     st.markdown(
         """
-        <div class='quick-guide-step'><b>1.</b> Upload Quotation BOQ file (.xlsx or .pdf).</div>
-        <div class='quick-guide-step'><b>2.</b> Dynamic Quantity Splitting (A..Z, 27+ -> AA, AB...).</div>
-        <div class='quick-guide-step'><b>3.</b> Aligns single drawing at the bottom of each group.</div>
-        <div class='quick-guide-step'><b>4.</b> Download structured <b>MEASUREMENT</b> Excel sheet.</div>
+        <div class='quick-guide-step'><b>1.</b> Upload Quotation BOQ file (.xlsx, .xlsm, or .pdf).</div>
+        <div class='quick-guide-step'><b>2.</b> Click <b>Process & Extract Items</b> to split quantities (A..Z, AA, AB...).</div>
+        <div class='quick-guide-step'><b>3.</b> Review extracted items, profile summary & drawing alignment.</div>
+        <div class='quick-guide-step'><b>4.</b> Click <b>Generate MEASUREMENT Sheet</b> for SQFT calculation.</div>
+        <div class='quick-guide-step'><b>5.</b> Download structured <b>MEASUREMENT</b> Excel sheet.</div>
+        <div class='quick-guide-step'><b>6.</b> Use <b>Reset Data</b> to clear current workspace.</div>
         """,
         unsafe_allow_html=True,
     )
 
 # =========================================================
-# HERO DASHBOARD BANNER
+# HEADER HERO BANNER
 # =========================================================
 st.markdown(
     """
-    <div class="hero-card-container">
-        <div class="hero-card-title">OC PREPARATION Engine</div>
-        <div class="hero-card-sub">Automated BOQ Measurement Extraction, Extended Dynamic Splitting (A..Z, AA, AB...) & Drawing Alignment</div>
+    <div class="hero-container">
+        <div>
+            <div class="hero-title-text">OC PREPARATION Engine</div>
+            <div class="hero-sub-text">Automated BOQ Measurement Extraction, Extended Dynamic Splitting (A..Z, AA, AB...) & Drawing Alignment</div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -346,6 +419,7 @@ def parse_pdf_quotation(file_bytes: io.BytesIO) -> List[Dict[str, Any]]:
                 grouped_items.append(
                     {
                         "base_code": raw_code,
+                        "qty_val": qty_val,
                         "rows": sub_rows,
                         "image_data": matched_img_data,
                     }
@@ -473,12 +547,53 @@ def parse_excel_quotation(file_bytes: io.BytesIO) -> List[Dict[str, Any]]:
                 grouped_items.append(
                     {
                         "base_code": raw_code,
+                        "qty_val": qty_val,
                         "rows": sub_rows,
                         "image_data": matched_img_data,
                     }
                 )
 
     return grouped_items
+
+
+def grouped_to_dataframe(grouped_items: List[Dict[str, Any]]) -> pd.DataFrame:
+    flat_rows = []
+    for idx, group in enumerate(grouped_items):
+        has_drawing = "Yes" if group.get("image_data") else "No"
+        for sub_item in group["rows"]:
+            w_num = (
+                float(sub_item["w_val"])
+                if isinstance(sub_item["w_val"], (int, float))
+                else 0.0
+            )
+            h_num = (
+                float(sub_item["h_val"])
+                if isinstance(sub_item["h_val"], (int, float))
+                else 0.0
+            )
+            sqft_val = round((w_num / 304.8) * (h_num / 304.8), 2) if (w_num and h_num) else 0.0
+            thick_val = extract_glass_thickness(sub_item["glass"])
+
+            flat_rows.append(
+                {
+                    "GroupIndex": idx,
+                    "BaseCode": group["base_code"],
+                    "WINDOW CODE": sub_item["code"],
+                    "WINDOW TYPE": sub_item["name"],
+                    "LOCATION": sub_item["location"],
+                    "PROFILE": sub_item["prof_sys"],
+                    "WIDTH": sub_item["w_val"],
+                    "HEIGHT": sub_item["h_val"],
+                    "SQFT": sqft_val,
+                    "MESH": sub_item["mesh"],
+                    "LOCK TYPE": sub_item["lock"],
+                    "THICKNESS": thick_val,
+                    "GLASS / FLYMESH": sub_item["glass"],
+                    "REMARKS": sub_item["remarks"],
+                    "DRAWING": has_drawing,
+                }
+            )
+    return pd.DataFrame(flat_rows)
 
 
 def build_measurement_excel(
@@ -640,49 +755,234 @@ def build_measurement_excel(
 
 
 # ============================================================
-# MAIN UI CONTROLLER
+# STEP 1: FILE UPLOAD SECTION
 # ============================================================
-
 st.markdown(
-    "<div class='step-header-text'>📁 Step 1: Upload BOQ Excel Files</div>",
+    "<div class='step-title'>📁 Step 1: Upload Quotation BOQ File</div>",
     unsafe_allow_html=True,
 )
 
 uploaded_file = st.file_uploader(
     "Upload File (.xlsx, .xlsm, .pdf)",
     type=["xlsx", "xlsm", "pdf"],
-    key="oc_prep_uploader",
+    key=f"oc_prep_uploader_{st.session_state['oc_uploader_key']}",
     label_visibility="collapsed",
 )
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-if st.button("🚀 Process & Generate MEASUREMENT Sheet", type="primary"):
-    if not uploaded_file:
-        st.error("Please upload a Quotation / BOQ file first!")
-    else:
-        file_bytes = io.BytesIO(uploaded_file.read())
-        uploaded_file.seek(0)
+btn_col1, btn_col2, _ = st.columns([1.3, 1, 5.7])
 
-        with st.spinner("Processing file & generating MEASUREMENT sheet..."):
-            if uploaded_file.name.endswith(".pdf"):
-                extracted_groups = parse_pdf_quotation(file_bytes)
-            else:
-                extracted_groups = parse_excel_quotation(file_bytes)
+with btn_col1:
+    if st.button(
+        "Process & Extract Items", type="primary", use_container_width=False
+    ):
+        if uploaded_file:
+            file_bytes = io.BytesIO(uploaded_file.read())
+            uploaded_file.seek(0)
+            with st.spinner("Parsing quotation & splitting quantities..."):
+                if uploaded_file.name.lower().endswith(".pdf"):
+                    extracted_groups = parse_pdf_quotation(file_bytes)
+                else:
+                    extracted_groups = parse_excel_quotation(file_bytes)
 
-            if extracted_groups:
-                excel_out, count = build_measurement_excel(extracted_groups)
-                st.success(
-                    f"Successfully generated MEASUREMENT sheet ({count} total items extracted)!"
+                if extracted_groups:
+                    df_items = grouped_to_dataframe(extracted_groups)
+                    st.session_state["oc_groups"] = extracted_groups
+                    st.session_state["oc_df"] = df_items
+                    st.session_state["oc_source_name"] = uploaded_file.name
+                    st.session_state.pop("oc_excel_bytes", None)
+                    st.session_state.pop("oc_excel_name", None)
+                    st.toast(
+                        f"Extracted {len(df_items)} split window rows across {len(extracted_groups)} groups!",
+                        icon="✅",
+                    )
+                else:
+                    st.error("⚠️ No valid Window items found in the uploaded file.")
+        else:
+            st.warning("Please upload a Quotation / BOQ file first!")
+
+with btn_col2:
+    if st.button("Reset Data", type="secondary", use_container_width=False):
+        for key in [
+            "oc_groups",
+            "oc_df",
+            "oc_source_name",
+            "oc_excel_bytes",
+            "oc_excel_name",
+            "oc_total_rows",
+        ]:
+            if key in st.session_state:
+                del st.session_state[key]
+        st.session_state["oc_uploader_key"] += 1
+        st.rerun()
+
+# ============================================================
+# EXTRACTED QUOTATION ITEMS TABLE
+# ============================================================
+if "oc_df" in st.session_state and not st.session_state["oc_df"].empty:
+    df_items = st.session_state["oc_df"]
+    grouped_items = st.session_state["oc_groups"]
+
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown(
+        "<div class='step-title'>📋 Extracted Window & Split Records</div>",
+        unsafe_allow_html=True,
+    )
+
+    f_col1, f_col2 = st.columns([2, 2])
+    with f_col1:
+        search_q = st.text_input(
+            "🔍 Quick Search (Window Code / Type / Location)",
+            placeholder="Type code, location, or profile...",
+        )
+    with f_col2:
+        profiles = ["ALL"] + sorted(
+            [p for p in df_items["PROFILE"].dropna().unique() if str(p).strip()]
+        )
+        selected_profile = st.selectbox("Filter by Profile System", profiles)
+
+    filtered_df = df_items.copy()
+    if search_q:
+        mask = (
+            filtered_df["WINDOW CODE"].astype(str).str.contains(search_q, case=False, na=False)
+            | filtered_df["WINDOW TYPE"].astype(str).str.contains(search_q, case=False, na=False)
+            | filtered_df["LOCATION"].astype(str).str.contains(search_q, case=False, na=False)
+        )
+        filtered_df = filtered_df[mask]
+    if selected_profile != "ALL":
+        filtered_df = filtered_df[filtered_df["PROFILE"] == selected_profile]
+
+    display_df = filtered_df.drop(columns=["GroupIndex", "BaseCode"]).copy()
+    display_df.insert(0, "Sr. No.", range(1, len(display_df) + 1))
+
+    st.dataframe(display_df, use_container_width=True, height=280, hide_index=True)
+    st.caption(
+        f"Showing {len(filtered_df)} of {len(df_items)} split rows ({len(grouped_items)} base window groups)"
+    )
+
+    # ============================================================
+    # STEP 2: MEASUREMENT SHEET GENERATION & KPI CARDS
+    # ============================================================
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown(
+        "<div class='step-title'>⚡ Step 2: Generate Official MEASUREMENT Sheet</div>",
+        unsafe_allow_html=True,
+    )
+
+    if st.button(
+        "⚡ GENERATE MEASUREMENT SHEET",
+        type="primary",
+        use_container_width=False,
+    ):
+        with st.spinner("Generating MEASUREMENT Excel workbook & aligning drawings..."):
+            excel_io, total_rows = build_measurement_excel(grouped_items)
+            base_name = st.session_state.get("oc_source_name", "Quotation").rsplit(".", 1)[0]
+            st.session_state["oc_excel_bytes"] = excel_io.getvalue()
+            st.session_state["oc_excel_name"] = f"MEASUREMENT_{base_name}.xlsx"
+            st.session_state["oc_total_rows"] = total_rows
+
+    if "oc_excel_bytes" in st.session_state:
+        st.markdown("<br>", unsafe_allow_html=True)
+
+        tot_groups = len(grouped_items)
+        tot_split_rows = len(df_items)
+        tot_drawings = sum(1 for g in grouped_items if g.get("image_data"))
+        tot_area = round(float(df_items["SQFT"].sum()), 2)
+
+        k1, k2, k3, k4 = st.columns(4)
+        with k1:
+            st.markdown(
+                f"<div class='kpi-card-box'><div class='kpi-title-lbl'>BASE GROUPS</div><div class='kpi-val-lbl'>{tot_groups}</div></div>",
+                unsafe_allow_html=True,
+            )
+        with k2:
+            st.markdown(
+                f"<div class='kpi-card-box'><div class='kpi-title-lbl'>TOTAL SPLIT ROWS</div><div class='kpi-val-lbl'>{tot_split_rows} Pcs</div></div>",
+                unsafe_allow_html=True,
+            )
+        with k3:
+            st.markdown(
+                f"<div class='kpi-card-box'><div class='kpi-title-lbl'>ALIGNED DRAWINGS</div><div class='kpi-val-lbl'>{tot_drawings}</div></div>",
+                unsafe_allow_html=True,
+            )
+        with k4:
+            st.markdown(
+                f"<div class='kpi-card-box'><div class='kpi-title-lbl'>ESTIMATED AREA</div><div class='kpi-val-lbl'>{tot_area:,.2f} Sq.Ft</div></div>",
+                unsafe_allow_html=True,
+            )
+
+        st.markdown("<br>", unsafe_allow_html=True)
+
+        tab1, tab2, tab3 = st.tabs([
+            "📄 MEASUREMENT Live Preview",
+            "🧩 Profile System Summary",
+            "🖼️ Drawing Alignment Check",
+        ])
+
+        with tab1:
+            m_preview = df_items[
+                [
+                    "WINDOW CODE",
+                    "WINDOW TYPE",
+                    "LOCATION",
+                    "PROFILE",
+                    "WIDTH",
+                    "HEIGHT",
+                    "SQFT",
+                    "MESH",
+                    "LOCK TYPE",
+                    "THICKNESS",
+                    "GLASS / FLYMESH",
+                    "REMARKS",
+                ]
+            ].copy()
+            m_preview.insert(0, "S.NO", range(1, len(m_preview) + 1))
+            st.dataframe(
+                m_preview.style.format({"SQFT": "{:.2f}"}),
+                use_container_width=True,
+                height=340,
+                hide_index=True,
+            )
+
+        with tab2:
+            prof_df = df_items.copy()
+            prof_df["PROFILE_CLEAN"] = prof_df["PROFILE"].replace("", "NOT SPECIFIED")
+            prof_summary = (
+                prof_df.groupby("PROFILE_CLEAN", as_index=False)
+                .agg(
+                    Split_Qty=("WINDOW CODE", "count"),
+                    Total_SQFT=("SQFT", "sum"),
                 )
+                .sort_values(by="Split_Qty", ascending=False)
+            )
+            prof_summary["Total_SQFT"] = prof_summary["Total_SQFT"].round(2)
+            prof_summary.columns = ["Profile System", "Split Qty (Pcs)", "Total Sq.Ft"]
+            prof_summary.insert(0, "Sr. No.", range(1, len(prof_summary) + 1))
+            st.dataframe(prof_summary, use_container_width=True, hide_index=True)
 
-                out_filename = f"MEASUREMENT_{uploaded_file.name.rsplit('.', 1)[0]}.xlsx"
-                st.download_button(
-                    label="📥 Download MEASUREMENT Excel Sheet",
-                    data=excel_out,
-                    file_name=out_filename,
-                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    use_container_width=False,
+        with tab3:
+            draw_rows = []
+            for idx, g in enumerate(grouped_items, 1):
+                draw_rows.append(
+                    {
+                        "Group #": idx,
+                        "Base Code": g["base_code"],
+                        "Split Count": len(g["rows"]),
+                        "Drawing Attached": "✅ Yes" if g.get("image_data") else "❌ No",
+                    }
                 )
-            else:
-                st.warning("No valid Window items found in the uploaded file.")
+            st.dataframe(
+                pd.DataFrame(draw_rows), use_container_width=True, height=300, hide_index=True
+            )
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.success("✅ MEASUREMENT Excel Sheet Ready!")
+
+        st.download_button(
+            label=f"📥 DOWNLOAD MEASUREMENT SHEET ({st.session_state['oc_excel_name']})",
+            data=st.session_state["oc_excel_bytes"],
+            file_name=st.session_state["oc_excel_name"],
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            use_container_width=False,
+        )
