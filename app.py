@@ -235,4 +235,7 @@ def get_code_suffix(index: int) -> str:
 def clean_base_code_for_split(raw_code: str) -> str:
     """Strips trailing letter from base code (e.g., W2A -> W2) so splitting produces W2A, W2B... W2Z, W2AA..."""
     code = str(raw_code).strip()
-    match = re.match(r"^(.*?\d+)[A-Za-
+    match = re.match(r"^(.*?\d+)[A-Za-z]$", code)
+    if match:
+        return match.group(1)
+    return code
