@@ -281,7 +281,7 @@ st.markdown(
     """
     <div class="hero-container">
         <div>
-            <div class="hero-title-text">OC PREPARATION ENGINE</div>
+            <div class="hero-title-text">OC Preparation Engine</div>
             <div class="hero-sub-text">Automated BOQ Measurement Extraction, Extended Dynamic Splitting (A..Z, AA, AB...) & Drawing Alignment</div>
         </div>
     </div>
