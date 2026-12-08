@@ -53,25 +53,24 @@ st.markdown(
         justify-content: center !important;
         align-items: center !important;
         width: 100% !important;
-        margin: 6px 0 8px 0 !important;
+        margin: 8px 0 4px 0 !important;
     }
 
     [data-testid="stSidebar"] [data-testid="stImage"] img {
-        max-width: 145px !important;
-        width: 145px !important;
+        max-width: 125px !important;
+        width: 125px !important;
         height: auto !important;
         margin: 0 auto !important;
-        border-radius: 10px !important;
-        padding: 4px !important;
+        border-radius: 8px !important;
+        padding: 2px !important;
         background-color: #ffffff !important;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
     }
 
     .quick-guide-title {
         font-size: 15px;
         font-weight: 700;
         color: #0f172a;
-        margin-top: 15px;
+        margin-top: 14px;
         margin-bottom: 12px;
         display: flex;
         align-items: center;
@@ -87,26 +86,28 @@ st.markdown(
 
     .hero-card-container {
         background: #ffffff;
-        border-radius: 18px;
-        padding: 30px 40px;
+        border-radius: 16px;
+        padding: 26px 34px;
         border: 1px solid #e2e8f0;
         box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        margin-bottom: 30px;
+        margin-bottom: 26px;
     }
 
     .hero-card-title {
-        font-size: 26px;
-        font-weight: 800;
+        font-size: 24px;
+        font-weight: 700;
         color: #0f172a;
         margin: 0;
-        letter-spacing: -0.3px;
+        line-height: 1.25;
+        letter-spacing: -0.2px;
     }
 
     .hero-card-sub {
-        font-size: 14px;
+        font-size: 13.5px;
         color: #64748b;
         margin-top: 6px;
-        font-weight: 500;
+        font-weight: 400;
+        line-height: 1.45;
     }
 
     .step-header-text {
@@ -172,11 +173,11 @@ with st.sidebar:
     logo_file = get_image_path("logo.png")
 
     if os.path.exists(logo_file):
-        st.image(Image.open(logo_file), width=145)
+        st.image(Image.open(logo_file), width=125)
     else:
         alt_logo = get_image_path("win_square.png")
         if os.path.exists(alt_logo):
-            st.image(Image.open(alt_logo), width=145)
+            st.image(Image.open(alt_logo), width=125)
         else:
             st.markdown(
                 "<h2 style='text-align: center; color:#0f172a;'><b>win square</b></h2>",
@@ -184,7 +185,7 @@ with st.sidebar:
             )
 
     st.markdown(
-        "<hr style='border: none; border-top: 1px solid #e2e8f0; margin: 18px 0;'>",
+        "<hr style='border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;'>",
         unsafe_allow_html=True,
     )
 
