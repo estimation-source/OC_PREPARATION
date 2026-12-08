@@ -17,7 +17,7 @@ import streamlit as st
 # 1. Streamlit Page Config
 # ============================================================
 st.set_page_config(
-    page_title="Win Square | OC PREPARATION K",
+    page_title="Win Square | OC PREPARATION ENGINE",
     layout="wide",
     page_icon="🪟",
     initial_sidebar_state="expanded",
@@ -281,7 +281,7 @@ st.markdown(
     """
     <div class="hero-container">
         <div>
-            <div class="hero-title-text">OC PREPARATION Engine</div>
+            <div class="hero-title-text">OC PREPARATION ENGINE</div>
             <div class="hero-sub-text">Automated BOQ Measurement Extraction, Extended Dynamic Splitting (A..Z, AA, AB...) & Drawing Alignment</div>
         </div>
     </div>
