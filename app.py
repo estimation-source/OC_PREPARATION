@@ -17,7 +17,7 @@ import streamlit as st
 # 1. Streamlit Page Config
 # ============================================================
 st.set_page_config(
-    page_title="Win Square | OC PREPARATION ENGINE",
+    page_title="Win Square | OC Preparation Engine ",
     layout="wide",
     page_icon="🪟",
     initial_sidebar_state="expanded",
